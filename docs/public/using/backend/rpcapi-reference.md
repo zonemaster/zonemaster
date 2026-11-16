@@ -384,13 +384,15 @@ This key is added when the module name is `"NAMESERVER"`.
 
 Basic data type: string
 
-One of the strings :
+One of the strings:
 
 * `"waiting"`
 * `"running"`
 * `"completed"`
 * `"cancelled"`
 * `"crashed"`
+
+Each state is documented here [Formal state documentation].
 
 ### Timestamp
 
@@ -2084,6 +2086,7 @@ There are also some experimental API methods documented only by name:
 [Domain name]:                                #domain-name
 [Dot-decimal notation]:                       https://en.wikipedia.org/wiki/Dot-decimal_notation
 [DS info]:                                    #ds-info
+[Formal state documentation]:                 https://github.com/zonemaster/zonemaster-backend/blob/master/docs/formal-test-states.md
 [Hash batch id]:                              #hash-batch-id
 [IP address]:                                 #ip-address
 [ISO 639-1]:                                  https://en.wikipedia.org/wiki/ISO_639-1
