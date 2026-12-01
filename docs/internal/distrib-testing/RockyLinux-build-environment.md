@@ -5,6 +5,7 @@
 * [Introduction](#introduction)
 * [Preparation](#preparation)
 * [Installation for package building](#installation-for-package-building)
+* [Development work](#development-work)
 * [Translation work](#translation-work)
 * [Installation for mdBook](#installation-for-mdbook)
 
@@ -42,6 +43,20 @@ This instruction is for creating it on Rocky Linux. See other files for other OS
    for d in ldns engine cli backend; do git clone -b develop https://github.com/zonemaster/zonemaster-$d.git; done
    ```
 
+## Development work
+
+1. Install run-time dependencies for the relevant components according to the
+   [Zonemaster installation] instructions.
+
+2. Install the `test_requires` dependencies in the `Makefile.PL` of the relevant
+   components.
+
+3. Install additional development tooling:
+
+   ```sh
+   sudo cpanm --notest Perl::Critic::Policy::ProhibitUnusedImports Perl::Critic::StricterSubs Test::Perl::Critic
+   ```
+
 ## Translation work
 
 Install for translation (handling PO files), only needed if PO files are to be
@@ -74,3 +89,4 @@ Needed to build the mdBook (not part of release process):
 
 [Instructions for translators]:            ../maintenance/Instructions-for-translators.md#software-preparation
 [Rocky Linux]:                             https://rockylinux.org/
+[Zonemaster Installation]:                 ../../public/installation/README.md
