@@ -5,7 +5,7 @@ set -u
 # Temporary cfg file used in this script
 tmpmaincfg=".temp-coredns-main-scenario.cfg"
 
-# Lagacy main.cfg must be in the same folder as this script
+# Legacy main.cfg must be in the same folder as this script
 maincfg="main.cfg"
 
 usage() { (echo "Start CoreDNS for Zonemaster test zone environment"

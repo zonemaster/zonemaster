@@ -49,7 +49,7 @@ for the test zone scenarios.
    cd coredns
    ```
    3. Checkout latest release (v1.15.0 is assumed)
-   ````
+   ```
    git checkout v1.15.0
    ```
    4. Add the line "unbound:github.com/coredns/unbound" to the plugin.cfg file
@@ -85,7 +85,7 @@ for the test zone scenarios.
    go generate
    CGO_ENABLED=1 make
    ```
-   2. `coredns` is now in top of repository. Add it to PATH and repeat this step
+   3. `coredns` is now in top of repository. Add it to PATH and repeat this step
       every time `coredns` is recompiled (or create a symlink instead).
    ```
    sudo cp coredns  /usr/local/bin/
