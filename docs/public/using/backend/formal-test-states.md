@@ -56,17 +56,3 @@ $TEST_COMPLETED
 $TEST_CANCELLED
 $TEST_CRASHED
 ```
-
-## Migration
-
-When migrating an existing database without `Formal State`, the initial state is derived from the
-`progress` value. The state value is not encoded in the database.
-
-| Progress value | Derived legacy state value | `Formal State` value migrated to |                                                                
-| ---:           |                            | ---                              |                                                                 
-| `0`            | `waiting`                  | `waiting`                        |                                                                 
-| `1`-`99`       | `running`                  | `running`                        |                                                                 
-| `100`          | `completed`                | `completed`                      |     
-
-Existing tests, during migration, cannot be identified as neither `cancelled` nor `crashed` 
-because these states were previously represented as `progress = 100`.
