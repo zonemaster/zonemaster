@@ -7,8 +7,16 @@ specified below.
 
 ## Guidelines
 
-* Zonemaster is always written as **Zonemaster**, never shortened (e.g. "ZM") or
-  uncapitalized (e.g. "zonemaster").
+* When referring to the project or its components, use their official names.
+  Always write Zonemaster in full and with an initial capital.
+* Write official component names as two words separated by a space: Zonemaster
+  followed by the component name. Capitalize the first letter of each word and
+  write acronyms in uppercase.
+* When referring to a specific technical entity, use its technical identifier,
+  preserving its exact spelling, capitalization and punctuation, e.g.
+  `Zonemaster-Engine` (Perl distribution), `Zonemaster::Engine` (Perl module),
+  `zonemaster-engine` (GitHub repository) and `zonemaster` (GitHub
+  organization).
 * Case-insensitive regexes are always written out with the ignore-case flag
   (e.g. `/[a-z]/i`).
 * For variable names in test case specifications each word is capitalized (e.g.
