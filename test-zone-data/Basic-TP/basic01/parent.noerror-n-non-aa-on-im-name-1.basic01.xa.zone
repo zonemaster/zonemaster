@@ -1,9 +1,9 @@
-$ORIGIN parent.non-aa-on-im-name-1.basic01.xa.
+$ORIGIN parent.noerror-n-non-aa-on-im-name-1.basic01.xa.
 
 $TTL 3600
 
 @       SOA     ns1 admin. (
-                2026060707      ; serial
+                2026120600      ; serial
                 6h              ; refresh
                 1h              ; retry
                 1w              ; expire

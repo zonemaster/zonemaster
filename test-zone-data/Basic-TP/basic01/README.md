@@ -63,7 +63,7 @@ zone files and `coredns` configuration files for scenarios for test case Basic01
 | NXDOMAIN-N-NON-AA-ON-IM-NAME-2  | child.im.parent.nxdomain-n-non-aa-on-im-name-2.basic01.xa  |
 | SERVFAIL-ON-IM-NAME-1           | child.im.parent.servfail-on-im-name-1.basic01.xa           |
 | REFUSED-ON-IM-NAME-1            | child.im.parent.refused-on-im-name-1.basic01.xa            |
-| NON-AA-ON-IM-NAME-1             | child.im.parent.non-aa-on-im-name-1.basic01.xa             |
+| NOERROR-N-NON-AA-ON-IM-NAME-1             | child.im.parent.non-aa-on-im-name-1.basic01.xa             |
 
 
 ## zonemaster-cli commands and their output for each test scenario
@@ -671,7 +671,6 @@ Loading profile from Basic-TP/basic01/profile.json.
 | Scenario name                   | Mandatory message tag                                                              | Forbidden message tags |
 |:--------------------------------|:-----------------------------------------------------------------------------------|:-----------------------|
 | NXDOMAIN-ON-IM-NAME-3           | B01_CHILD_FOUND, B01_PARENT_FOUND, B01_UNEXPECTED_NXDOMAIN                         | 2)                     |
-
 ```
 $ zonemaster-cli --raw  --show-testcase --test basic01 --hints COMMON/hintfile --level info --profile Basic-TP/basic01/profile.json    child.im.parent.im.nxdomain-on-im-name-3.basic01.xa
 Loading profile from Basic-TP/basic01/profile.json.
@@ -686,8 +685,7 @@ Loading profile from Basic-TP/basic01/profile.json.
 
 | Scenario name                   | Mandatory message tag                                                              | Forbidden message tags |
 |:--------------------------------|:-----------------------------------------------------------------------------------|:-----------------------|
-| NXDOMAIN-N-NON-AA-ON-IM-NAME-1  | B01_NO_CHILD, B01_PARENT_FOUND, B01_SERVER_ZONE_ERROR                              | 2)                     |
-
+| NXDOMAIN-N-NON-AA-ON-IM-NAME-1  | B01_NO_CHILD, B01_PARENT_NOT_FOUND, B01_SERVER_ZONE_ERROR                          | 2)                     |
 ```
 $ zonemaster-cli --raw  --show-testcase --test basic01 --hints COMMON/hintfile --level info --profile Basic-TP/basic01/profile.json    child.parent.im.nxdomain-n-non-aa-on-im-name-1.basic01.xa
 Loading profile from Basic-TP/basic01/profile.json.
@@ -701,12 +699,11 @@ Loading profile from Basic-TP/basic01/profile.json.
    0.05 ERROR    Basic01        B01_NO_CHILD  domain_child=child.parent.im.nxdomain-n-non-aa-on-im-name-1.basic01.xa; domain_super="parent.im.nxdomain-n-non-aa-on-im-name-1.basic01.xa"
    0.05 INFO     Basic01        TEST_CASE_END  testcase=Basic01
 ```
---> Not OK
+--> OK
 
 | Scenario name                   | Mandatory message tag                                                              | Forbidden message tags |
 |:--------------------------------|:-----------------------------------------------------------------------------------|:-----------------------|
-| NXDOMAIN-N-NON-AA-ON-IM-NAME-2  | B01_NO_CHILD, B01_PARENT_FOUND, B01_SERVER_ZONE_ERROR                              | 2)                     |
-
+| NXDOMAIN-N-NON-AA-ON-IM-NAME-2  | B01_NO_CHILD, B01_PARENT_NOT_FOUND, B01_SERVER_ZONE_ERROR                          | 2)                     |
 ```
 $ zonemaster-cli --raw  --show-testcase --test basic01 --hints COMMON/hintfile --level info --profile Basic-TP/basic01/profile.json   child.im.parent.nxdomain-n-non-aa-on-im-name-2.basic01.xa
 Loading profile from Basic-TP/basic01/profile.json.
@@ -720,12 +717,11 @@ Loading profile from Basic-TP/basic01/profile.json.
    0.07 ERROR    Basic01        B01_NO_CHILD  domain_child=child.im.parent.nxdomain-n-non-aa-on-im-name-2.basic01.xa; domain_super="im.parent.nxdomain-n-non-aa-on-im-name-2.basic01.xa"
    0.07 INFO     Basic01        TEST_CASE_END  testcase=Basic01
 ```
---> Not OK
+--> OK
 
 | Scenario name                   | Mandatory message tag                                                              | Forbidden message tags |
 |:--------------------------------|:-----------------------------------------------------------------------------------|:-----------------------|
-| SERVFAIL-ON-IM-NAME-1           | B01_NO_CHILD, B01_PARENT_FOUND, B01_SERVER_ZONE_ERROR                              | 2)                     |
-
+| SERVFAIL-ON-IM-NAME-1           | B01_NO_CHILD, B01_PARENT_NOT_FOUND, B01_SERVER_ZONE_ERROR                          | 2)                     |
 ```
 $ zonemaster-cli --raw  --show-testcase --test basic01 --hints COMMON/hintfile --level info --profile Basic-TP/basic01/profile.json   child.im.parent.servfail-on-im-name-1.basic01.xa
 Loading profile from Basic-TP/basic01/profile.json.
@@ -739,12 +735,11 @@ Loading profile from Basic-TP/basic01/profile.json.
    0.07 ERROR    Basic01        B01_NO_CHILD  domain_child=child.im.parent.servfail-on-im-name-1.basic01.xa; domain_super="im.parent.servfail-on-im-name-1.basic01.xa"
    0.07 INFO     Basic01        TEST_CASE_END  testcase=Basic01
 ```
---> Not OK
+--> OK
 
 | Scenario name                   | Mandatory message tag                                                              | Forbidden message tags |
 |:--------------------------------|:-----------------------------------------------------------------------------------|:-----------------------|
-| REFUSED-ON-IM-NAME-1            | B01_NO_CHILD, B01_PARENT_FOUND, B01_SERVER_ZONE_ERROR                              | 2)                     |
-
+| REFUSED-ON-IM-NAME-1            | B01_NO_CHILD, B01_PARENT_NOT_FOUND, B01_SERVER_ZONE_ERROR                          | 2)                     |
 ```
 $ zonemaster-cli --raw  --show-testcase --test basic01 --hints COMMON/hintfile --level info --profile Basic-TP/basic01/profile.json   child.im.parent.refused-on-im-name-1.basic01.xa
 Loading profile from Basic-TP/basic01/profile.json.
@@ -758,23 +753,22 @@ Loading profile from Basic-TP/basic01/profile.json.
    0.08 ERROR    Basic01        B01_NO_CHILD  domain_child=child.im.parent.refused-on-im-name-1.basic01.xa; domain_super="im.parent.refused-on-im-name-1.basic01.xa"
    0.08 INFO     Basic01        TEST_CASE_END  testcase=Basic01
 ```
---> Not OK
+--> OK
 
 | Scenario name                   | Mandatory message tag                                                              | Forbidden message tags |
 |:--------------------------------|:-----------------------------------------------------------------------------------|:-----------------------|
-| NON-AA-ON-IM-NAME-1             | B01_NO_CHILD, B01_PARENT_FOUND, B01_SERVER_ZONE_ERROR                              | 2)                     |
-
+| NOERROR-N-NON-AA-ON-IM-NAME-1   | B01_NO_CHILD, B01_PARENT_NOT_FOUND, B01_SERVER_ZONE_ERROR                          | 2)                     |
 ```
-$ zonemaster-cli --raw  --show-testcase --test basic01 --hints COMMON/hintfile --level info --profile Basic-TP/basic01/profile.json  child.im.parent.non-aa-on-im-name-1.basic01.xa
+$ zonemaster-cli --raw  --show-testcase --test basic01 --hints COMMON/hintfile --level info --profile Basic-TP/basic01/profile.json  child.im.parent.noerror-n-non-aa-on-im-name-1.basic01.xa
 Loading profile from Basic-TP/basic01/profile.json.
-   0.00 INFO     Unspecified    GLOBAL_VERSION  version=v9.0.0
+   0.00 INFO     Unspecified    GLOBAL_VERSION  version=v9.0.1
    0.00 INFO     Basic01        TEST_CASE_START  testcase=Basic01
-   0.08 INFO     Basic01        B01_SERVER_ZONE_ERROR  ns=ns1.parent.non-aa-on-im-name-1.basic01.xa/127.12.1.41; query_name="im.parent.non-aa-on-im-name-1.basic01.xa"; rrtype=SOA
-   0.09 INFO     Basic01        B01_SERVER_ZONE_ERROR  ns=ns1.parent.non-aa-on-im-name-1.basic01.xa/fda1:b2:c3:0:127:12:1:41; query_name="im.parent.non-aa-on-im-name-1.basic01.xa"; rrtype=SOA
-   0.10 INFO     Basic01        B01_SERVER_ZONE_ERROR  ns=ns2.parent.non-aa-on-im-name-1.basic01.xa/127.12.1.42; query_name="im.parent.non-aa-on-im-name-1.basic01.xa"; rrtype=SOA
-   0.10 INFO     Basic01        B01_SERVER_ZONE_ERROR  ns=ns2.parent.non-aa-on-im-name-1.basic01.xa/fda1:b2:c3:0:127:12:1:42; query_name="im.parent.non-aa-on-im-name-1.basic01.xa"; rrtype=SOA
-   0.11 WARNING  Basic01        B01_PARENT_NOT_FOUND  
-   0.11 ERROR    Basic01        B01_NO_CHILD  domain_child=child.im.parent.non-aa-on-im-name-1.basic01.xa; domain_super="im.parent.non-aa-on-im-name-1.basic01.xa"
-   0.11 INFO     Basic01        TEST_CASE_END  testcase=Basic01
+   0.05 INFO     Basic01        B01_SERVER_ZONE_ERROR  ns=ns1.parent.noerror-n-non-aa-on-im-name-1.basic01.xa/127.12.1.41; query_name="im.parent.noerror-n-non-aa-on-im-name-1.basic01.xa"; rrtype=SOA
+   0.05 INFO     Basic01        B01_SERVER_ZONE_ERROR  ns=ns1.parent.noerror-n-non-aa-on-im-name-1.basic01.xa/fda1:b2:c3:0:127:12:1:41; query_name="im.parent.noerror-n-non-aa-on-im-name-1.basic01.xa"; rrtype=SOA
+   0.06 INFO     Basic01        B01_SERVER_ZONE_ERROR  ns=ns2.parent.noerror-n-non-aa-on-im-name-1.basic01.xa/127.12.1.42; query_name="im.parent.noerror-n-non-aa-on-im-name-1.basic01.xa"; rrtype=SOA
+   0.06 INFO     Basic01        B01_SERVER_ZONE_ERROR  ns=ns2.parent.noerror-n-non-aa-on-im-name-1.basic01.xa/fda1:b2:c3:0:127:12:1:42; query_name="im.parent.noerror-n-non-aa-on-im-name-1.basic01.xa"; rrtype=SOA
+   0.06 WARNING  Basic01        B01_PARENT_NOT_FOUND
+   0.06 ERROR    Basic01        B01_NO_CHILD  domain_child=child.im.parent.noerror-n-non-aa-on-im-name-1.basic01.xa; domain_super="im.parent.noerror-n-non-aa-on-im-name-1.basic01.xa"
+   0.06 INFO     Basic01        TEST_CASE_END  testcase=Basic01
 ```
---> Not OK
+--> OK

@@ -99,11 +99,11 @@ irrelevant to the test scenario and must be ignored.
 | NXDOMAIN-ON-IM-NAME-1           | B01_CHILD_FOUND, B01_PARENT_FOUND, B01_UNEXPECTED_NXDOMAIN                         | 2)                     |
 | NXDOMAIN-ON-IM-NAME-2           | B01_CHILD_FOUND, B01_PARENT_FOUND, B01_UNEXPECTED_NXDOMAIN                         | 2)                     |
 | NXDOMAIN-ON-IM-NAME-3           | B01_CHILD_FOUND, B01_PARENT_FOUND, B01_UNEXPECTED_NXDOMAIN                         | 2)                     |
-| NXDOMAIN-N-NON-AA-ON-IM-NAME-1  | B01_NO_CHILD, B01_PARENT_NOT_FOUND, B01_SERVER_ZONE_ERROR                              | 2)                     |
-| NXDOMAIN-N-NON-AA-ON-IM-NAME-2  | B01_NO_CHILD, B01_PARENT_FOUND, B01_SERVER_ZONE_ERROR                              | 2)                     |
-| SERVFAIL-ON-IM-NAME-1           | B01_NO_CHILD, B01_PARENT_FOUND, B01_SERVER_ZONE_ERROR                              | 2)                     |
-| REFUSED-ON-IM-NAME-1            | B01_NO_CHILD, B01_PARENT_FOUND, B01_SERVER_ZONE_ERROR                              | 2)                     |
-| NON-AA-ON-IM-NAME-1             | B01_NO_CHILD, B01_PARENT_FOUND, B01_SERVER_ZONE_ERROR                              | 2)                     |
+| NXDOMAIN-N-NON-AA-ON-IM-NAME-1  | B01_NO_CHILD, B01_PARENT_NOT_FOUND, B01_SERVER_ZONE_ERROR                          | 2)                     |
+| NXDOMAIN-N-NON-AA-ON-IM-NAME-2  | B01_NO_CHILD, B01_PARENT_NOT_FOUND, B01_SERVER_ZONE_ERROR                          | 2)                     |
+| SERVFAIL-ON-IM-NAME-1           | B01_NO_CHILD, B01_PARENT_NOT_FOUND, B01_SERVER_ZONE_ERROR                          | 2)                     |
+| REFUSED-ON-IM-NAME-1            | B01_NO_CHILD, B01_PARENT_NOT_FOUND, B01_SERVER_ZONE_ERROR                          | 2)                     |
+| NOERROR-N-NON-AA-ON-IM-NAME-1   | B01_NO_CHILD, B01_PARENT_NOT_FOUND, B01_SERVER_ZONE_ERROR                          | 2)                     |
 
 * (1) All tags except for those specified as "Forbidden message tags" (no instances for these test scenarios)
 * (2) All tags except for those specified as "Mandatory message tags"
@@ -602,17 +602,17 @@ non-terminal node, for which parent NS responds with REFUSED.
     on the intermediate node
     `im.parent.refused-on-im-name-1.basic01.xa`.
 
-### NON-AA-ON-IM-NAME-1
+### NOERROR-N-NON-AA-ON-IM-NAME-1
 Between parent apex and child delegation node there is an empty
 non-terminal node, for which parent NS responds with the AA flag bit unset.
 
-* Zone: child.im.parent.non-aa-on-im-name-1.basic01.xa
-  * `non-aa-on-im-name-1.basic01.xa` is grandparent zone.
-  * `parent.non-aa-on-im-name-1.basic01.xa` is parent zone.
-  * `child.im.parent.non-aa-on-im-name-1.basic01.xa` is child zone.
-  * Parent has normal delegation of child, but it returns NXDOMAIN with AA bit
-    unset on the intermediate node
-    `im.parent.non-aa-on-im-name-1.basic01.xa`.
+* Zone: child.im.parent.noerror-n-non-aa-on-im-name-1.basic01.xa
+  * `noerror-n-non-aa-on-im-name-1.basic01.xa` is grandparent zone.
+  * `parent.noerror-n-non-aa-on-im-name-1.basic01.xa` is parent zone.
+  * `child.im.parent.noerror-n-non-aa-on-im-name-1.basic01.xa` is child zone.
+  * Parent has normal delegation of child, but it returns NODATA with the AA bit
+    unset on the intermediate node `im.parent.noerror-n-non-aa-on-im-name-1.basic01.xa`.
+  * Child is not hosted (lame delegation)
 
 
 [Basic01]:                                                        ../../tests/Basic-TP/basic01.md
