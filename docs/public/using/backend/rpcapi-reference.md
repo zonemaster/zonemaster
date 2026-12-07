@@ -1955,7 +1955,7 @@ If the `batch_id` is unrecognized the following error is returned:
 ```
 ### API method: `job_status`
 
-The `job_status` methode is intended to replace the deprecated [`test_progress`](#api-method-test_progress) methode.
+The `job_status` method is intended to replace the deprecated [`test_progress`](#api-method-test_progress) method.
 
 Reports on the progress of a *test* created by [*start_domain_test*][API start_domain_test].
 
@@ -2007,7 +2007,6 @@ Example response for a test that is waiting:
   "jsonrpc": "2.0",
   "id": 1,
   "result": {
-    "progress": 0,
     "state": "waiting",
     "created_at": "2026-11-16T14:23:00Z"
   }
@@ -2025,12 +2024,17 @@ An object with the property:
 
 An object with the following properties:
 
-* `"progress"`: the [*progress percentage*][Progress percentage].
-* `"state"`: the [*test state*][Test state].
-* Between one and three [*timestamps*][Timestamp] are returned, depending on the test status.
-  * `"created_at"`: The time in UTC at which the *test* was created.
-  * `"started_at"`: The time in UTC at which the *test* was started.
-  * `"ended_at"`: The time in UTC at which the *test* was finished.
+* `"state"`: A [*test state*][Test state]. The current lifecycle state of the *test*.
+* `"created_at"`: The [*timestamp*][Timestamp] in UTC at which the *test* was
+  created.
+* `"started_at"`: A [*timestamp*][Timestamp] or absent. The time in UTC at which
+  the *test* was claimed by a worker. Absent when `"state"` is `"waiting"`, and
+  present otherwise.
+* `"ended_at"`: A [*timestamp*][Timestamp] or absent. The time in UTC at which
+  the *test* was finished. Absent when `"state"` is `"waiting"` or `"running"`,
+  and present otherwise.
+* `"progress"`: the [*progress percentage*][Progress percentage] or absent.
+  Absent when `"state"` is `"waiting"`, and present otherwise.
 
 
 #### `"error"`
