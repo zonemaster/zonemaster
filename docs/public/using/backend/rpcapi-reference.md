@@ -2065,7 +2065,7 @@ If the `job_id` parameter is omitted, the following error is returned:
     "message": "Invalid method parameter(s).",
     "data": [
       {
-        "message": "Expected string - got null.",
+        "message": "Missing property",
         "path": "/job_id"
       }
     ]
