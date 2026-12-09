@@ -3,7 +3,7 @@ $TTL 3600
 ; Delegated
 
 @       SOA     ns1 admin. (
-                2024060301      ; serial
+                2026120600      ; serial
                 6h              ; refresh
                 1h              ; retry
                 1w              ; expire
