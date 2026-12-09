@@ -8,7 +8,8 @@ specified below.
 ## Guidelines
 
 * When referring to the project or its components, use their official names.
-  Always write Zonemaster in full and with an initial capital.
+  Always write Zonemaster in full and with an initial capital and no other
+  uppercase letters.
 * Write official component names as two words separated by a space: Zonemaster
   followed by the component name. Capitalize the first letter of each word and
   write acronyms in uppercase.
