@@ -401,7 +401,7 @@ Install [preset profiles]:
 > This step is optional. It installs [preset profiles] to be publicly usable by Zonemaster-GUI.
 
 ```sh
-sudo env PROFILE_DIR="$(perl -MFile::ShareDir=dist_dir -E 'say dist_dir("Zonemaster-Engine")')/profiles" ./script/configure-preset-profiles.sh /usr/local/etc/zonemaster
+env PROFILE_DIR="$(perl -MFile::ShareDir=dist_dir -E 'say dist_dir("Zonemaster-Engine")')/profiles" ./script/configure-preset-profiles.sh /usr/local/etc/zonemaster
 ```
 
 ### 5.2 Database engine installation (FreeBSD)

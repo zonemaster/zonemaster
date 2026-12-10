@@ -27,9 +27,9 @@ that it should override.
 
 ## Preset profiles
 
-This section describes publicly available "preset" profiles, included in the Zonemaster
-installation by default. These reside in the [share/profiles][profiles] directory of
-Zonemaster-Engine, whose path can be found with the following command on a default
+This section describes publicly available "preset" profiles, which can be included in
+the Zonemaster installation as an optional step. These reside in the [share/profiles][profiles]
+directory of Zonemaster-Engine, whose path can be found with the following command on a default
 installation:
 
 ```
@@ -51,10 +51,12 @@ Practice 2: Access to zone transfer between authoritative servers MUST be limite
 Practice 3: Zone file integrity MUST be controlled to avoid unexpected modifications (malicious or accidental).                  | N/A                                                        |
 Practice 4: Authoritative and recursive DNS service MUST NOT coexist on the same DNS server.                                     | Nameserver01                                               |
 Practice 5: At least two distinct nameservers MUST be used for any given zone.                                                   | Delegation01, Delegation02                                 |
-Practice 6: There MUST be diversity in the authoritative operations to promote resilience: software, network, geographical       | Software: Nameserver15 - Network: Connectivity03, Connectivity04 - Geographical: None                                                                                                                                                                          |
+Practice 6: There MUST be diversity in the authoritative operations to promote resilience: software, network, geographical       | Software: Nameserver15 (informational) - Network: Connectivity03, Connectivity04 - Geographical: None                                                                                                                                                                          |
 Practice 7: Monitoring of the services, servers, and network equipment that make up your DNS infrastructure MUST be implemented. | N/A                                                        |
 
-Note that besides the aforementioned test cases in the table above, this profile also includes the Basic Testplan.
+Note that besides the aforementioned test cases in the table above, this profile also includes the Basic Testplan and test cases Connectivity01/02 (test case dependencies).
+
+Also note that this profile does not grade compliance and as such keeps the default severity levels of message tags.
 
 [KINDNS]:                              https://kindns.org/
 [Profile properties]:                  https://metacpan.org/pod/Zonemaster::Engine::Profile#PROFILE-PROPERTIES
