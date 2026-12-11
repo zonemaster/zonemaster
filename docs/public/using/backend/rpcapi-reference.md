@@ -2008,7 +2008,8 @@ Example response for a test that is waiting:
   "id": 1,
   "result": {
     "state": "waiting",
-    "created_at": "2026-11-16T14:23:00Z"
+    "created_at": "2026-11-16T14:23:00Z",
+    "progress": 0
   }
 }
 ```
@@ -2047,9 +2048,9 @@ If the `job_id` parameter is unrecognized the following error is returned:
   "id": 1,
   "error": {
     "data": {
-      "test_id": "a74c1311f678dbcb"
+      "job_id": "a74c1311f678dbcb"
     },
-    "message": "Test not found",
+    "message": "Resource not found",
     "code": -32603
   }
 }
