@@ -20,6 +20,7 @@
   * [Domain name](#domain-name)
   * [DS info](#ds-info)
   * [IP address](#ip-address)
+  * [Job state](#job-state)
   * [Language tag](#language-tag)
   * [Name server](#name-server)
   * [Non-negative integer](#non-negative-integer)
@@ -50,6 +51,7 @@
   * [API method: add_batch_job](#api-method-add_batch_job) *(deprecated)*
   * [API method: batch_create](#api-method-batch_create)
   * [API method: batch_status](#api-method-batch_status)
+  * [API method: job_status](#api-method-job_status)
 * [Experimental API methods](#experimental-api-methods)
 
 ## Purpose
@@ -246,6 +248,23 @@ Basic data type: string
 This parameter is a string that is either
  - a valid IPv4 address in [dot-decimal notation] ;
  - a valid IPv6 address in [recommended text format][RFC 5952] for IPv6 addresses.
+
+
+### Job state
+
+Basic data type: string
+
+One of the strings:
+
+* `"waiting"`
+* `"running"`
+* `"completed"`
+* `"cancelled"`
+* `"crashed"`
+
+Each state is described in more detail in Zonemaster-Backend’s [Job lifecycle]
+document.
+
 
 ### Language tag
 
@@ -1049,6 +1068,9 @@ Example of error response:
 
 
 ### API method: `test_progress`
+
+This method is deprecated and is scheduled for removal in version 2027.2.
+Use [`job_status`](#api-method-job_status) instead.
 
 Reports on the progress of a *test*.
 
@@ -1934,7 +1956,129 @@ If the `batch_id` is unrecognized the following error is returned:
   }
 }
 ```
+### API method: `job_status`
 
+The `job_status` method is intended to replace the deprecated
+[`test_progress`](#api-method-test_progress) method.
+
+Reports on the progress of a *job* (test) created by [*start_domain_test*][API
+start_domain_test].
+
+Example request:
+
+*Valid syntax:*
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 5,
+  "method": "job_status",
+  "params": {"job_id": "c45a3f8256c4a155"}
+}
+```
+
+Example response for a job that has completed:
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 5,
+  "result": {
+    "state": "completed",
+    "created_at": "2026-10-08T13:36:02Z",
+    "started_at": "2026-10-08T13:36:03Z",
+    "ended_at": "2026-10-08T13:36:20Z",
+    "progress": 100
+  }
+}
+```
+
+Example response for a job that is running:
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 5,
+  "result": {
+    "started_at": "2026-10-08T13:39:40Z",
+    "progress": 3,
+    "state": "running",
+    "created_at": "2026-10-08T13:39:39Z"
+  }
+}
+```
+
+
+Example response for a job that is waiting:
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "state": "waiting",
+    "created_at": "2026-11-16T14:23:00Z",
+    "progress": 0
+  }
+}
+```
+
+#### `"params"`
+
+An object with the property:
+
+`"job_id"`: A [*test id*][Test id], required. The *job* (test) to report on.
+
+
+#### `"result"`
+
+An object with the following properties:
+
+* `"state"`: A [*job state*][Job state]. The current lifecycle state of the
+  *job* (test).
+* `"created_at"`: The [*timestamp*][Timestamp] in UTC at which the *job* was
+  created.
+* `"started_at"`: A [*timestamp*][Timestamp] or absent. The time in UTC at which
+  the *job* was claimed by a worker. Absent when `"state"` is `"waiting"`, and
+  present otherwise.
+* `"ended_at"`: A [*timestamp*][Timestamp] or absent. The time in UTC at which
+  the *job* was finished. Absent when `"state"` is `"waiting"` or `"running"`,
+  and present otherwise.
+* `"progress"`: the [*progress percentage*][Progress percentage] or absent.
+  Absent when `"state"` is `"waiting"`, and present otherwise.
+
+
+#### `"error"`
+
+If the `job_id` parameter is unrecognized the following error is returned:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "error": {
+    "data": {
+      "job_id": "a74c1311f678dbcb"
+    },
+    "message": "Resource not found",
+    "code": -32603
+  }
+}
+```
+
+If the `job_id` parameter is omitted, the following error is returned:
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "error": {
+    "code": "-32602",
+    "message": "Invalid method parameter(s).",
+    "data": [
+      {
+        "message": "Missing property",
+        "path": "/job_id"
+      }
+    ]
+  }
+}
+```
 
 ## Experimental API methods
 
@@ -1946,7 +2090,6 @@ There are also some experimental API methods documented only by name:
 * lookup_address_records
 * lookup_delegation_data
 * job_create
-* job_status
 * job_results
 * job_params
 * domain_history
@@ -1968,6 +2111,8 @@ There are also some experimental API methods documented only by name:
 [Hash batch id]:                              #hash-batch-id
 [IP address]:                                 #ip-address
 [ISO 639-1]:                                  https://en.wikipedia.org/wiki/ISO_639-1
+[Job lifecycle]:                              job-lifecycle.md
+[Job state]:                                  #job-state
 [JSON Pointer]:                               https://datatracker.ietf.org/doc/html/rfc6901
 [JSON-RPC 2.0]:                               https://www.jsonrpc.org/specification
 [Language tag]:                               #language-tag
