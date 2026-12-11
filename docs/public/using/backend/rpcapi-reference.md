@@ -20,6 +20,7 @@
   * [Domain name](#domain-name)
   * [DS info](#ds-info)
   * [IP address](#ip-address)
+  * [Job state](#job-state)
   * [Language tag](#language-tag)
   * [Name server](#name-server)
   * [Non-negative integer](#non-negative-integer)
@@ -30,7 +31,6 @@
   * [Severity level](#severity-level)
   * [Test id](#test-id)
   * [Test result](#test-result)
-  * [Test state](#test-state)
   * [Timestamp](#timestamp)
   * [Username](#username)
 * [API methods](#api-methods)
@@ -249,6 +249,23 @@ This parameter is a string that is either
  - a valid IPv4 address in [dot-decimal notation] ;
  - a valid IPv6 address in [recommended text format][RFC 5952] for IPv6 addresses.
 
+
+### Job state
+
+Basic data type: string
+
+One of the strings:
+
+* `"waiting"`
+* `"running"`
+* `"completed"`
+* `"cancelled"`
+* `"crashed"`
+
+Each state is described in more detail in Zonemaster-Backend’s [Job lifecycle]
+document.
+
+
 ### Language tag
 
 Basic data type: string
@@ -379,20 +396,6 @@ Sometimes additional keys are present.
 * `"ns"`: a [*domain name*][Domain name]. The name server used by the *test module*.
 This key is added when the module name is `"NAMESERVER"`.
 
-
-### Test state
-
-Basic data type: string
-
-One of the strings:
-
-* `"waiting"`
-* `"running"`
-* `"completed"`
-* `"cancelled"`
-* `"crashed"`
-
-Each state is described in more detail in Zonemaster-Backend’s [Test lifecycle] document.
 
 ### Timestamp
 
@@ -1955,9 +1958,11 @@ If the `batch_id` is unrecognized the following error is returned:
 ```
 ### API method: `job_status`
 
-The `job_status` method is intended to replace the deprecated [`test_progress`](#api-method-test_progress) method.
+The `job_status` method is intended to replace the deprecated
+[`test_progress`](#api-method-test_progress) method.
 
-Reports on the progress of a *test* created by [*start_domain_test*][API start_domain_test].
+Reports on the progress of a *job* (test) created by [*start_domain_test*][API
+start_domain_test].
 
 Example request:
 
@@ -1971,7 +1976,7 @@ Example request:
 }
 ```
 
-Example response for a test that has completed:
+Example response for a job that has completed:
 ```json
 {
   "jsonrpc": "2.0",
@@ -1986,7 +1991,7 @@ Example response for a test that has completed:
 }
 ```
 
-Example response for a test that is running:
+Example response for a job that is running:
 ```json
 {
   "jsonrpc": "2.0",
@@ -2001,7 +2006,7 @@ Example response for a test that is running:
 ```
 
 
-Example response for a test that is waiting:
+Example response for a job that is waiting:
 ```json
 {
   "jsonrpc": "2.0",
@@ -2018,21 +2023,22 @@ Example response for a test that is waiting:
 
 An object with the property:
 
-`"job_id"`: A [*test id*][Test id], required. The *test* to report on.
+`"job_id"`: A [*test id*][Test id], required. The *job* (test) to report on.
 
 
 #### `"result"`
 
 An object with the following properties:
 
-* `"state"`: A [*test state*][Test state]. The current lifecycle state of the *test*.
-* `"created_at"`: The [*timestamp*][Timestamp] in UTC at which the *test* was
+* `"state"`: A [*job state*][Job state]. The current lifecycle state of the
+  *job* (test).
+* `"created_at"`: The [*timestamp*][Timestamp] in UTC at which the *job* was
   created.
 * `"started_at"`: A [*timestamp*][Timestamp] or absent. The time in UTC at which
-  the *test* was claimed by a worker. Absent when `"state"` is `"waiting"`, and
+  the *job* was claimed by a worker. Absent when `"state"` is `"waiting"`, and
   present otherwise.
 * `"ended_at"`: A [*timestamp*][Timestamp] or absent. The time in UTC at which
-  the *test* was finished. Absent when `"state"` is `"waiting"` or `"running"`,
+  the *job* was finished. Absent when `"state"` is `"waiting"` or `"running"`,
   and present otherwise.
 * `"progress"`: the [*progress percentage*][Progress percentage] or absent.
   Absent when `"state"` is `"waiting"`, and present otherwise.
@@ -2105,6 +2111,8 @@ There are also some experimental API methods documented only by name:
 [Hash batch id]:                              #hash-batch-id
 [IP address]:                                 #ip-address
 [ISO 639-1]:                                  https://en.wikipedia.org/wiki/ISO_639-1
+[Job lifecycle]:                              job-lifecycle.md
+[Job state]:                                  #job-state
 [JSON Pointer]:                               https://datatracker.ietf.org/doc/html/rfc6901
 [JSON-RPC 2.0]:                               https://www.jsonrpc.org/specification
 [Language tag]:                               #language-tag
@@ -2132,9 +2140,7 @@ There are also some experimental API methods documented only by name:
 [Test Cases]:                                 ../../specifications/tests#list-of-defined-test-cases
 [Test Case Identifiers]:                      https://github.com/zonemaster/zonemaster/blob/master/docs/internal/templates/specifications/tests/TestCaseIdentifierSpecification.md
 [Test id]:                                    #test-id
-[Test lifecycle]:                             test-lifecycle.md
 [Test result]:                                #test-result
-[Test state]:                                 #test-state
 [Timestamp]:                                  #timestamp
 [TLD URL Specification]:                      ../../configuration/tld-url-specification.md
 [TLD URL Specification#det-of-url]:           ../../configuration/tld-url-specification.md#determination-of-url

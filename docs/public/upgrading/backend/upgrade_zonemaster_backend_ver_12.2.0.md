@@ -13,11 +13,11 @@ instructions to upgrade it to schema version 2.
 perl `perl -MFile::ShareDir -le 'print File::ShareDir::dist_dir("Zonemaster-Backend")'`/patch/patch_db_schema_version_2.pl
 ```
 
-## Derivation of lifecycle states for existing tests
+## Derivation of lifecycle states for existing jobs
 
-Database schema version 1 does not have an explicit column for [test lifecycle]
-states. When upgrading from schema version 1, the lifecycle state of each test
-is derived from the `progress` value.
+Database schema version 1 does not have an explicit column for [job lifecycle]
+states. When upgrading from schema version 1, the lifecycle state of each job
+(test) is derived from the `progress` value.
 
 | Progress | Derived lifecycle state |
 | ---:     | ---                     |
@@ -26,8 +26,8 @@ is derived from the `progress` value.
 | `100`    | `completed`             |
 
 The migration script is not able to reliably distinguish between `completed`,
-`cancelled`, and `crashed` tests. It defaults to classifying all such tests as
+`cancelled`, and `crashed` jobs. It defaults to classifying all such jobs as
 `completed`.
 
 
-[Test lifecycle]: ../../using/backend/test-lifecycle.md
+[Job lifecycle]: ../../using/backend/job-lifecycle.md
