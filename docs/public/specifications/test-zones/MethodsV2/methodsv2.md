@@ -129,8 +129,8 @@ the specific scenario:
   * ns1 and ns2 have the same zone content.
   * ns1 and ns2 have both IPv4 and IPv6 glue.
   * The records matching glue in the zone are complete.
-  * The delegation from the SCENARIO zoen has the same NS with complete glue.
-* Responds with a A record for the zone on query for A.
+  * The delegation from the SCENARIO zone has the same NS with complete glue.
+* Responds with an A record for the zone on query for A.
 * Responds with a AAAA record for the zone on query for AAAA.
 * All responses are authoritative with [RCODE Name] "NoError".
 * EDNS, version 0, is included in all responses on queries with EDNS.
@@ -237,7 +237,7 @@ undelegated.
       * ns3.parent.good-undel-1.methodsv2.xa (not shared with parent zone)
       * ns5.good-undel-1.methodsv2.xa (not shared with grandparent zone)
     * Glue:
-      * Adress records (A and AAAA) for
+      * Address records (A and AAAA) for
         * ns1-2.child.parent.good-undel-1.methodsv2.xa
         * ns3.parent.good-undel-1.methodsv2.xa (optional)
   * There is an undelegated version of the zone matching undelegated data.
@@ -739,6 +739,24 @@ different from the in-zone NS record’s, but the sets of IP addresses are equal
     `ns2`.
   * Both `ns1a` and `ns1b` have A and AAAA records pointing to the same IPv4
     and IPv6 address respectively.
+
+### UNDEL-MISSING-GLUE-1
+Child is delegated to two in-domain name servers but is tested undelegated.
+The undelegated data is consistent with the delegation, except that for one
+name server, the address records are missing.
+
+* Zone: child.undel-missing-glue-1.methodsv2.xa
+  * Delegation:
+    * Child NS:
+      * ns1-2.child.parent.undel-missing-glue-1.methodsv2.xa
+    * Glue:
+      * Address records (A and AAAA) for
+        * ns1-2.child.parent.undel-missing-glue-1.methodsv2.xa
+  * There is an undelegated version of the zone matching undelegated data.
+  * Undelegated data:
+    * ns1.child.parent.good-undel-1.methodsv2.xa
+    * ns2.child.parent.good-undel-1.methodsv2.xa/IPv4
+    * ns2.child.parent.good-undel-1.methodsv2.xa/IPv6
 
 <!-- Links to documents in this repository but outside the public tree must be
 absolute -->

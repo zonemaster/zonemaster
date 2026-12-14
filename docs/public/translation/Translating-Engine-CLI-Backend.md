@@ -174,7 +174,7 @@ Now you should have updated local clones of all three repositories.
 ## Language Codes
 
 Zonemaster uses [ISO 639-1] two-letter language codes, in lower case.
-Zonemaster-GUI is currently available in the following languages:
+Zonemaster is currently available in the following languages:
 
 * `da` for Danish language
 * `en` for English language
@@ -184,6 +184,7 @@ Zonemaster-GUI is currently available in the following languages:
 * `nb` for Norwegian language
 * `sl` for Slovenian language
 * `sv` for Swedish language
+* `uk` for Ukrainian language
 
 If a language is added the correct two-letter code must be used.
 
@@ -373,7 +374,7 @@ as it is now and a suggestion for new wording.
 
 If you want to add a new language, then follow steps in section
 "[Translation steps]" above with some modifications. Before you add a language
-contact the Zonemaster project to discuss timeplan and other aspects of the new
+contact the Zonemaster project to discuss timeline and other aspects of the new
 language. Every language should be updated at every new release of Zonemaster if
 there are updated or added messages to be translated.
 

@@ -6,6 +6,7 @@
 * [Preparation](#preparation)
 * [Installation for package building](#installation-for-package-building)
 * [Install Docker](#install-docker)
+* [Development work](#development-work)
 * [Translation work](#translation-work)
 * [Generate documents in Zonemaster/Zonemaster](#generate-documents-in-zonemasterzonemaster)
 * [Installation for mdBook](#installation-for-mdbook)
@@ -72,6 +73,21 @@ Add yourself to the Docker group.
    sudo usermod -aG docker $LOGNAME
    ```
 
+## Development work
+
+1. Install run-time dependencies for the relevant components according to the
+   [Zonemaster installation] instructions.
+
+2. Install the `test_requires` dependencies in the `Makefile.PL` of the relevant
+   components.
+
+3. Install additional development tooling:
+
+   ```sh
+   sudo apt-get install libtest-perl-critic-perl
+   sudo cpanm --notest Perl::Critic::Policy::ProhibitUnusedImports Perl::Critic::StricterSubs
+   ```
+
 ## Translation work
 
 Install for translation (handling PO files), only needed if PO files are to be
@@ -84,7 +100,7 @@ handled.
 
 Only needed if the files listed in [utils README] are to be generated (updated).
 
-* Follow the [Installation instructions] for Zonemaster-Engine for Ubuntu.
+* Follow the [Zonemaster Engine installation] instructions for Ubuntu.
   * Only install the dependencies from binary packages and CPAN (if any).
   * Do not install neither Zonemaster::LDNS nor Zonemaster::Engine at this stage.
 
@@ -112,7 +128,8 @@ Needed to build the mdBook (not part of release process):
 
 
 [Install Docker Engine on Ubuntu]:         https://docs.docker.com/engine/install/ubuntu/
-[Installation instructions]:               ../../public/installation/zonemaster-engine.md
 [Instructions for translators]:            ../maintenance/Instructions-for-translators.md#software-preparation
 [Ubuntu]:                                  https://ubuntu.com/
 [Utils README]:                            ../../../utils/README.md
+[Zonemaster Engine Installation]:          ../../public/installation/zonemaster-engine.md
+[Zonemaster Installation]:                 ../../public/installation/README.md

@@ -59,11 +59,11 @@ sudo rm -r /var/www/html/zonemaster-web-gui
 #### Install Zonemaster-GUI
 
 ```sh
-curl -L -O https://github.com/zonemaster/zonemaster-gui/releases/download/v5.0.1/zonemaster_web_gui_v5.0.1.zip
+curl -L -O https://github.com/zonemaster/zonemaster-gui/releases/download/v5.1.0/zonemaster_web_gui_v5.1.0.zip
 sudo install -vd /var/www/html/zonemaster-web-gui
 sudo install -vd /var/log/zonemaster
-sudo unzip -d /var/www/html/zonemaster-web-gui zonemaster_web_gui_v5.0.1.zip
-rm -f zonemaster_web_gui_v5.0.1.zip
+sudo unzip -d /var/www/html/zonemaster-web-gui zonemaster_web_gui_v5.1.0.zip
+rm -f zonemaster_web_gui_v5.1.0.zip
 ```
 
 #### Configure Apache site
@@ -121,11 +121,11 @@ sudo rm -r /var/www/html/zonemaster-web-gui
 #### Install Zonemaster-GUI
 
 ```sh
-wget https://github.com/zonemaster/zonemaster-gui/releases/download/v5.0.1/zonemaster_web_gui_v5.0.1.zip -O zonemaster_web_gui_v5.0.1.zip
-sudo unzip -d /var/www/html/zonemaster-web-gui zonemaster_web_gui_v5.0.1.zip
+wget https://github.com/zonemaster/zonemaster-gui/releases/download/v5.1.0/zonemaster_web_gui_v5.1.0.zip -O zonemaster_web_gui_v5.1.0.zip
+sudo unzip -d /var/www/html/zonemaster-web-gui zonemaster_web_gui_v5.1.0.zip
 sudo install -vd /var/log/zonemaster
 sudo install -v /var/www/html/zonemaster-web-gui/zonemaster.conf-example /etc/apache2/sites-available/zonemaster.conf
-rm -f zonemaster_web_gui_v5.0.1.zip
+rm -f zonemaster_web_gui_v5.1.0.zip
 ```
 
 #### Configure Zonemaster-GUI
@@ -153,12 +153,29 @@ su -l
 ```
 
 #### Update list of package repositories
-Create the file `/usr/local/etc/pkg/repos/FreeBSD.conf` with the following
-content, unless it is already updated:
+Create or update the file `FreeBSD.conf` and add the following content to
+ensure latest updates.
+
+File:
+```
+/usr/local/etc/pkg/repos/FreeBSD.conf
+```
+
+FreeBSD 14:
 
 ```
 FreeBSD: {
-url: "pkg+http://pkg.FreeBSD.org/${ABI}/latest",
+  url: "pkg+http://pkg.FreeBSD.org/${ABI}/latest",
+}
+```
+
+FreeBSD 15:
+```
+FreeBSD-ports: {
+  url: "pkg+https://pkg.FreeBSD.org/${ABI}/latest"
+}
+FreeBSD-ports-kmods: {
+  url: "pkg+https://pkg.FreeBSD.org/${ABI}/kmods_latest_${VERSION_MINOR}"
 }
 ```
 
@@ -218,11 +235,11 @@ rm -r /var/www/html/zonemaster-web-gui
 #### Install Zonemaster-GUI
 
 ```sh
-fetch https://github.com/zonemaster/zonemaster-gui/releases/download/v5.0.1/zonemaster_web_gui_v5.0.1.zip
+fetch https://github.com/zonemaster/zonemaster-gui/releases/download/v5.1.0/zonemaster_web_gui_v5.1.0.zip
 mkdir -p /var/www/html/zonemaster-web-gui
 mkdir -p /var/log/zonemaster
-unzip -d /var/www/html/zonemaster-web-gui zonemaster_web_gui_v5.0.1.zip
-rm zonemaster_web_gui_v5.0.1.zip
+unzip -d /var/www/html/zonemaster-web-gui zonemaster_web_gui_v5.1.0.zip
+rm zonemaster_web_gui_v5.1.0.zip
 ```
 
 #### Basic Apache configuration
@@ -272,13 +289,9 @@ section [configuring GUI] for how to customize the GUI.
 [building GUI]:                     ../configuration/gui/building-custom-gui.md
 [JSON-RPC API]:                     ../using/backend/rpcapi-reference.md
 [Let's Encrypt / Certbot]:          https://certbot.eff.org/instructions
-[Main Zonemaster repository]:       https://github.com/zonemaster/zonemaster/blob/master/README.md
 [Tutorial on Apache on FreeBSD]:    https://www.digitalocean.com/community/tutorials/how-to-install-an-apache-mysql-and-php-famp-stack-on-freebsd-10-1
 [Zonemaster::Backend installation]: zonemaster-backend.md
-[Zonemaster::Backend]:              https://github.com/zonemaster/zonemaster-backend/blob/master/README.md
 [Zonemaster::CLI installation]:     zonemaster-cli.md
 [Zonemaster::Engine API]:           https://metacpan.org/dist/Zonemaster-Engine/view/lib/Zonemaster/Engine/Overview.pod
 [Zonemaster::Engine installation]:  zonemaster-engine.md
-[Zonemaster::Engine]:               https://github.com/zonemaster/zonemaster-engine/blob/master/README.md
-[Zonemaster::LDNS]:                 https://github.com/zonemaster/zonemaster-ldns/blob/master/README.md
 [Configuring GUI]:                  ../configuration/gui/README.md

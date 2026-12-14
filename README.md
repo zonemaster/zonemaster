@@ -84,6 +84,7 @@ to `RPCAPI`.
 * Slovenian (sl, sl_SI.UTF-8)
 * Spanish (es, es_ES.UTF-8)
 * Swedish (sv, sv_SE.UTF-8)
+* Ukrainian (uk, uk_UA.UTF-8)
 
 ## Zonemaster and its components
 
@@ -168,7 +169,7 @@ be found in the [LICENSE] specification included in this repository.
 [Docker]:                              https://www.docker.com/get-started
 [Document site]:                       https://doc.zonemaster.net/latest
 [Documentation tree]:                  ./docs/README.md
-[Installation]:                        https://doc.zonemaster.net/latest/installation/index.html
+[Installation]:                        https://doc.zonemaster.net/latest/installation/README.html
 [Issues in Zonemaster/Zonemaster]:     https://github.com/zonemaster/zonemaster/issues
 [Issues in Zonemaster::Backend]:       https://github.com/zonemaster/zonemaster-backend/issues
 [Issues in Zonemaster::CLI]:           https://github.com/zonemaster/zonemaster-cli/issues
@@ -186,6 +187,5 @@ be found in the [LICENSE] specification included in this repository.
 [Zonemaster-CLI]:                      https://github.com/zonemaster/zonemaster-cli
 [Zonemaster-Engine]:                   https://github.com/zonemaster/zonemaster-engine
 [Zonemaster-GUI]:                      https://github.com/zonemaster/zonemaster-gui
-[Zonemaster-LDNS-README]:              https://github.com/zonemaster/zonemaster-ldns/blob/master/README.md
 [Zonemaster-LDNS]:                     https://github.com/zonemaster/zonemaster-ldns
 [Zonemaster/Zonemaster]:               https://github.com/zonemaster/zonemaster
