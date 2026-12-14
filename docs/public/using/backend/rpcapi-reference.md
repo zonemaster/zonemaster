@@ -2040,8 +2040,7 @@ An object with the following properties:
 * `"ended_at"`: A [*timestamp*][Timestamp] or absent. The time in UTC at which
   the *job* was finished. Absent when `"state"` is `"waiting"` or `"running"`,
   and present otherwise.
-* `"progress"`: the [*progress percentage*][Progress percentage] or absent.
-  Absent when `"state"` is `"waiting"`, and present otherwise.
+* `"progress"`: the [*progress percentage*][Progress percentage].
 
 
 #### `"error"`
