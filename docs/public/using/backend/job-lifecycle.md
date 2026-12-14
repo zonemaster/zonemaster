@@ -8,7 +8,7 @@ always in one of the following states.
 | `waiting`   | The job is queued and waiting for a worker. |
 | `running`   | The job has been claimed by a worker for processing. |
 | `completed` | The job has finished normally. |
-| `cancelled` | The job has exceeded the maximum allowed execution time and has been terminated. |
+| `cancelled` | The job was cancelled. E.g., by the Test Agent because the job exceeded the maximum allowed execution time. |
 | `crashed`   | The worker processing the job terminated unexpectedly before the job finished. |
 
 `completed`, `cancelled` and `crashed` are final states. Once a job reaches one
