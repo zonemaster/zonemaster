@@ -135,7 +135,7 @@ For each configuration:
 2. Smoke test of Zonemaster CLI
 
    1. Test a working domain (e.g. `afnic.fr`)
-   2. Test working IDN (e.g. `президент.рф`)
+   2. Test working IDN (e.g. `råttgift.se`)
    3. Test a broken domain (e.g. `error.com`)
    4. Working domains not signed with DNSSEC (e.g. `google.com`)
    5. Working domains signed with DNSSEC (e.g. `iis.se`)
