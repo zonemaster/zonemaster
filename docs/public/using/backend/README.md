@@ -2,6 +2,7 @@
 
 * [Using Zonemaster-Backend JSON-RPC API](Using-Zonemaster-Backend-JSON-RPC-API.md)
 * [Using Zonemaster-Backend for batch testing](Using-Zonemaster-Backend-for-batch-testing.md)
+* [Job lifecycle](job-lifecycle.md)
 * [RPCAPI reference]
 * [Collecting metrics][Telemetry]
 * [Using Zonemaster-Backend Docker container](Using-Zonemaster-Backend-Docker.md)

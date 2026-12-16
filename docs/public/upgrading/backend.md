@@ -54,7 +54,8 @@ upgrade instructions one after another.*
 | 9.0.0 ≤ version < 11.1.0                             | [Upgrade to 11.1.0]  |                                     |
 | 11.1.0 ≤ version < 11.2.0                            | [Upgrade to 11.2.0]  |                                     |
 | 11.2.0 ≤ version < 12.1.0                            | [Upgrade to 12.1.0]  |                                     |
-| 12.1.0 ≤ version                                     | -                    | No special steps needed for upgrade |
+| 12.1.0 ≤ version < 12.2.0                            | [Upgrade to 12.2.0]  |                                     |
+| 12.2.0 ≤ version                                     | -                    | No special steps needed for upgrade |
 
 ## 4. Find current version
 
@@ -77,4 +78,5 @@ perl -E 'use Zonemaster::Backend; say $Zonemaster::Backend::VERSION;'
 [Upgrade to 11.1.0]:               backend/upgrade_zonemaster_backend_ver_11.1.0.md
 [Upgrade to 11.2.0]:               backend/upgrade_zonemaster_backend_ver_11.2.0.md
 [Upgrade to 12.1.0]:               backend/upgrade_zonemaster_backend_ver_12.1.0.md
+[Upgrade to 12.2.0]:               backend/upgrade_zonemaster_backend_ver_12.2.0.md
 [Zonemaster::Engine installation]: ../installation/zonemaster-engine.md
