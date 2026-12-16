@@ -386,8 +386,8 @@ $ zonemaster-cli --raw  --test consistency05 --hints hintfile.zone --level info 
 | OOD-ADDR-MISMATCH         | CS05_OOD_ADDR_MISMATCH                          | 2)                     |
 ```
 $ zonemaster-cli --raw  --test consistency05 --hints hintfile.zone --level info child.ood-addr-mismatch.consistency05.xa
-   0.00 INFO     GLOBAL_VERSION  version=v9.0.0
-   0.09 WARNING  CS05_OOD_ADDR_MISMATCH  ns_ip_list_lookup=3;3; ns_ip_list_ref=3;3; nsname="ns1.sibbling.ood-addr-mismatch.consistency05.xa"
+   0.00 INFO     GLOBAL_VERSION  version=v9.0.1
+   0.09 WARNING  CS05_OOD_ADDR_MISMATCH  ns_ip_list_glue=127.14.5.39;fda1:b2:c3:0:127:14:5:39; ns_ip_list_lookup=127.14.5.33;fda1:b2:c3:0:127:14:5:33; nsname="ns1.sibbling.ood-addr-mismatch.consistency05.xa"
 ```
 --> OK
 
