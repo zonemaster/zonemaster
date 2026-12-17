@@ -2010,7 +2010,7 @@ Example response for a job that is waiting:
 ```json
 {
   "jsonrpc": "2.0",
-  "id": 1,
+  "id": 5,
   "result": {
     "state": "waiting",
     "created_at": "2026-11-16T14:23:00Z",
