@@ -7,7 +7,7 @@
 * [Run a test of the zonemaster.net zone using zmtest](#run-a-test-of-the-zonemasternet-zone-using-zmtest)
 * [Run a test of the zonemaster.net zone using zmb](#run-a-test-of-the-zonemasternet-zone-using-zmb)
   * [Enqueue a test](#enqueue-a-test)
-  * [Check the progress](#check-the-progress)
+  * [Check the state of a job](#check-the-state-of-a-job)
   * [Fetch the results](#fetch-the-results)
 * [Find available languages](#find-available-languages)
 * [Find previous tests](#find-previous-tests)
@@ -128,7 +128,7 @@ If we instead use `zmb` then this will be done in three steps (that happen
 behind the scenes when using `zmtest`):
 
 1. Enqueue test.
-2. Check if testing has completed (progress) - maybe several times.
+2. Check if testing has completed (state) - maybe several times.
 3. Fetch result (maybe several times with different translations).
 
 ### Enqueue a test
@@ -147,40 +147,63 @@ response
 The `results` field holds the test ID which we need for further steps. It
 always consists of 16 hexadecimal digits.
 
-### Check the progress
+### Check the state of a job
 
-To check the progress we run `zmb test_progress --test-id 879d13569db70fde | jq`
-with the test ID from enqueueing, and get the response
+To check the state (status) of a job (a test) we run
+`zmb job_status --test-id 879d13569db70fde | jq` with the test ID from
+enqueueing, and get the response with the state of the job created above.
 
 ```json
 {
-  "jsonrpc": "2.0",
   "id": 1,
-  "result": 8
+  "jsonrpc": "2.0",
+  "result": {
+    "created_at": "2026-12-16T17:21:28Z",
+    "progress": 0,
+    "state": "waiting"
+  }
 }
 ```
 
-Now the `results` field holds the progress of testing, an integer between 0 and
-100 to mean 0% to 100%. 0% means that testing has not started (maybe many tests
-in the queue) and 100% means that testing has completed.
-
-We have to stay in the check step until the test has reached 100%. In our
-example above, it is 8%, so we run the command again and now we get the
-response
+Now the `state` field holds the state of the job. Progress is always 0. Repeat
+the zmb command and you might get:
 
 ```json
 {
-  "result": 100,
+  "id": 1,
   "jsonrpc": "2.0",
-  "id": 1
+  "result": {
+    "created_at": "2026-12-16T17:21:28Z",
+    "started_at": "2026-12-16T17:22:28Z",
+    "progress": 8,
+    "state": "running"
+  }
 }
 ```
+
+Repeat again, and now it might be completed:
+
+```json
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "created_at": "2026-12-16T17:21:28Z",
+    "started_at": "2026-12-16T17:22:28Z",
+    "ended_at": "2026-12-16T17:25:28Z",
+    "progress": 100,
+    "state": "completed"
+  }
+}
+```
+
+Read more about "state" in [Job lifecycle].
 
 ### Fetch the results
 
 When the test has completed the test results can be fetched. The test ID is found
 above and then the language has to be chosen. Here `en` is used. More about
-languages below. Run 
+languages below. Run
 `zmb get_test_results --test-id 879d13569db70fde --lang en | jq` and get a JSON
 structure with data (as with `zmtest`). Again, the JSON structure is long and is
 truncated here.
@@ -303,10 +326,11 @@ And fetching the result, when completed, will be:
 curl -sS -H "Content-Type: application/json" -d '{"jsonrpc": "2.0", "id": 5, "method": "get_test_results", "params": {"id": "879d13569db70fde", "language": "en"}}' http://localhost:5000/ | jq .
 ```
 
-The format of the JSON structure for every method is found in the 
+The format of the JSON structure for every method is found in the
 [Zonemaster-Backend JSON-RPC API reference][JSON-RPC API].
 
 
-[installation guide]:                                 ../../installation/zonemaster-backend.md
+[Installation guide]:                                 ../../installation/zonemaster-backend.md
+[Job lifecycle]:                                      ./job-lifecycle.md
 [JSON-RPC API]:                                       rpcapi-reference.md
 [Using Zonemaster Backend for batch testing]:         Using-Zonemaster-Backend-for-batch-testing.md
