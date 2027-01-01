@@ -42,7 +42,7 @@
   * [API method: get_host_by_name](#api-method-get_host_by_name)
   * [API method: get_data_from_parent_zone](#api-method-get_data_from_parent_zone)
   * [API method: start_domain_test](#api-method-start_domain_test)
-  * [API method: test_progress](#api-method-test_progress)
+  * [API method: test_progress](#api-method-test_progress) *(deprecated)*
   * [API method: get_test_results](#api-method-get_test_results)
   * [API method: get_test_params](#api-method-get_test_params)
   * [API method: get_test_history](#api-method-get_test_history)
@@ -1064,7 +1064,6 @@ Example of error response:
   }
 }
 ```
-
 
 
 ### API method: `test_progress`
