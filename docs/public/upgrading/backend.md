@@ -21,15 +21,28 @@ within the [Zonemaster::Engine installation] document.
 
 To upgrade Zonemaster::Backend perform the following tasks:
 
-  1. stop the `zm-rpcapi` and `zm-testagent` daemons (`zm_rpcapi` and
+  1. Stop the `zm-rpcapi` and `zm-testagent` daemons (`zm_rpcapi` and
      `zm_testagent` on FreeBSD)
-  2. remove old files with `cpanm --uninstall Zonemaster::Backend`
-  3. install any new dependencies (see corresponding upgrade document below)
-  4. install the latest version from CPAN with `cpanm Zonemaster::Backend`
-  5. apply any remaining instructions specific to this new release
-  6. start the `zm-rpcapi` and `zm-testagent` daemons (`zm_rpcapi` and
-     `zm_testagent` on FreeBSD)
-
+  2. Remove old files with `cpanm --uninstall Zonemaster::Backend`
+  3. If `/etc/zonemaster/backend_config.ini` has been customized, make a
+     copy of it. (`/usr/local/etc/zonemaster/backend_config.ini` on FreeBSD.)
+  4. Go to the [Zonemaster::Engine installation] document
+     1. Go to the "Install Zonemaster::Backend and related dependencies"
+        section for the OS in question and follow the instructions for
+        * Installing dependencies.
+        * Installing Zonemaster::Backend
+        * Installing files, e.g. `backend_config.ini`, to their locations.
+        * Installing preset profile (optional).
+     2. If the database engine used is MySQL/MariaDB or PostgreSQL go to the
+        section for that database engine and OS and follow the command to
+        configure Zonemaster::Backend to use the correct database engine.
+     3. If the OS is FreeBSD and the database engine is SQLite then go to the
+        "Database engine installation" section and configure Zonemaster::Backend
+        to use the correct database path.
+  5. Apply any remaining instructions specific to this new release.
+  6. Start the `zm-rpcapi` and `zm-testagent` daemons (`zm_rpcapi` and
+     `zm_testagent` on FreeBSD). See the [Zonemaster::Engine installation]
+     document for the correct commands.
 
 ### Specific upgrade instructions
 

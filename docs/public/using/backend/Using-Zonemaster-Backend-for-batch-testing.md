@@ -5,7 +5,6 @@
 * [Introduction](#introduction)
 * [Combining GUI and batch](#combining-gui-and-batch)
 * [Configuration to run batches](#configuration-to-run-batches)
-* [Create batch user](#create-batch-user)
 * [Run a batch job](#run-a-batch-job)
   * [Start a batch job](#start-a-batch-job)
   * [Status of a batch job](#status-of-a-batch-job)
@@ -49,56 +48,22 @@ those from tests started from GUI. If the results from batch tests should not be
 mixed with tests from normal GUI tests, a separate installation of Backend is
 required, and that might not need any GUI at all.
 
-Test prioritization is another aspect of mixing tests from batches and GUI on the same Backend. By default Backend will run
-tests from GUI (or rather by `start_domain_test`) before test from a batch. In
-this way interactive GUI users run tests do not have to wait for a
-batch to complete. A large batch might run for days.
+Test prioritization is another aspect of mixing tests from batches and GUI on the
+same Backend. By default Backend will run tests from GUI (or rather by
+`start_domain_test`) before test from a batch. In this way interactive GUI users
+run tests do not have to wait for a batch to complete. A large batch might run
+for days.
 
 ## Configuration to run batches
 
-To start a batch job, setting `enable_add_batch_job` in [backend_config.ini] must
-be enabled (*enabled* by default). Moreover a special user must also be available.
-To create that user setting `enable_add_api_user` must be enabled
-(*disabled* by default). (See below for how to create the user.) Note that this setting
-only needs to be enabled while creating the user(s), not when starting a batch job.
+To start a batch job, setting `enable_batch_create` in [backend_config.ini] must
+be enabled (*enabled* by default). Moreover a `Batch API Key` must be configured
+in [backend_config.ini] (`batch_api_key = ` to be able to create a batch, unless
+the batch is small (default for "small" is 5 or fewer domain names in the batch).
+It is possible to set several `Batch API Keys` in [backend_config.ini].
 
 After changing these settings, the JSON-RPC API service (running as a daemon)
 must be restarted.
-
-It is not recommended to enable `enable_add_api_user` for an JSON-RPC API service
-that can be used by untrusted users, e.g. via GUI. If the installation for the
-batch jobs is a dedicated installation, then it is not an issue. If it is used by
-a public GUI that could be closed while the batch user or users are created, then
-that could be an option. Creating the user only takes as long time as it takes to
-type the command in, i.e. seconds.
-
-Another option is to set up an additional JSON-RPC API service using the same
-database. Zonemaster-Backend can have several parallel JSON-RPC API services with
-different configuration, see [Appendix: Add more JSON-RPC API services].
-
-## Create batch user
-
-The [Using the Backend JSON-RPC API] guide shows how `zmb` can be used for
-several JSON-RPC API methods. It can also be used for the creation of the batch
-user. It is here assumed that `enable_add_api_user` has been enabled or else the
-following will be included  in the response to the `zmb add_api_user` command:
-```
-"message": "Procedure 'add_api_user' not found"
-```
-
-Run `zmb add_api_user --username myuser --api-key mykey | jq` where `myuser` is
-a user name of your choice and `mykey` the password, which should probably be
-longer and more complex. The output is simply
-
-```json
-{
-  "jsonrpc": "2.0",
-  "result": 1,
-  "id": 1
-}
-```
-
-Now `enable_add_api_user` can be disabled.
 
 ## Run a batch job
 
@@ -107,27 +72,30 @@ domain names or a list of millions of domain names.
 
 ### Start a batch job
 
-Batches are created using `add_batch_job`:
+Batches are created using `batch_create`:
 
 ```
-$ zmb add_batch_job --username myuser --api-key mykey --domain zonemaster.net --domain zonemaster.se --domain zonemaster.fr | jq
+$ zmb batch_create --batch-api-key 12345abcde --domain zonemaster.net --domain zonemaster.se --domain zonemaster.fr | jq
 {
+  "id": 1,
   "jsonrpc": "2.0",
-  "result": 2,
-  "id": 1
+  "result": "B-ea9e7a3d7460427d"
 }
 ```
 
-Options that are mandatory are `--username`, `--api-key` and `--domain`. Option
+Options that are mandatory are `--batch-api-key` and `--domain`. Option
 `--domain` is repeated for every domain name in the batch. The other options are
-optional. For all options see `zmb man`.
+optional. For all options see `zmb man`. We here assume that we should create
+batches that are larger than "small batches".
 
-The batch ID is found in "result", which is "2" in this case.
+The batch ID is found in "result", which is "B-ea9e7a3d7460427d" in this case.
+The ID is created by hashing some values, and that is to make it hard to guess
+a valid batcb ID.
 
 Listing the domain names one by one is however cumbersome unless it is a very
 small batch as above. A better alternative for a larger batch is to create text
 file of the domain names to test, one domain name per line. Comments starting
-with `#` is permitted, which makes it possible to add meta information to the
+with `#` are permitted, which makes it possible to add meta information to the
 file.
 
 ```
@@ -141,11 +109,11 @@ zonemaster.fr
 Now we can run the same batch as above, but from the file:
 
 ```
-$ zmb add_batch_job --username myuser --api-key mykey --file batchfile | jq
+zmb batch_create --batch-api-key 12345abcde --file batchfile.txt | jq -S
 {
+  "id": 1,
   "jsonrpc": "2.0",
-  "result": 3,
-  "id": 1
+  "result": "B-3ae415aa863e770d"
 }
 ```
 
@@ -155,11 +123,11 @@ A-label and U-label (UTF-8 is assumed).
 
 ### Status of a batch job
 
-To check the status of a batch job the batch ID is required ("2" in the
-case above), using `batch_status`:
+To check the status of a batch job the batch ID is required ("B-3ae415aa863e770d"
+in the case above), using `batch_status`:
 
 ```
-$ zmb batch_status --batch-id 2 | jq
+$ zmb batch_status --batch-id B-ea9e7a3d7460427d | jq
 {
   "id": 1,
   "result": {
@@ -172,14 +140,15 @@ $ zmb batch_status --batch-id 2 | jq
 ```
 
 Two tests are running, one is waiting to be started and none has been completed
-yet.
+yet. `finnished_count` includes `completed`, `cancelled` and `crashed` jobs
+(tests). See [Job lifecycle].
 
 To get the test IDs of the the tests in each of the categories, add one or more
 of the "--lw" (list waiting), "--lr" (list running) or "--lf" (list finished)
 option to the previous call:
 
 ```
-$ zmb batch_status --batch-id 2 --lw --lr --lf| jq
+$ zmb batch_status --batch-id B-ea9e7a3d7460427d --lw --lr --lf| jq
 {
   "id": 1,
   "result": {
@@ -288,11 +257,11 @@ each).
 Now you can start a batch -- using the same batch file as above -- with:
 
 ```
-$ zmb add_batch_job --profile batch --username myuser --api-key mykey --file batchfile | jq
+zmb batch_create --batch-api-key 12345abcde --file batchfile.txt | jq -S
 {
+  "id": 1,
   "jsonrpc": "2.0",
-  "result": 4,
-  "id": 1
+  "result": "B-3af413aa763e770d"
 }
 ```
 
@@ -352,7 +321,7 @@ Every enqueued test has a [queue tag][JSON-RPC API#queue]. In the
 [configuration][Config#lock_on_queue] file it is set which queue should be
 processed by the Test Agent service. Only tests with matching queue value
 (default 0) will be processed. Queue tag is set by the JSON-RPC API methods
-`start_domain_test` and `add_batch_job`, respectively (default 0 in both cases).
+`start_domain_test` and `batch_create`, respectively (default 0 in both cases).
 
 If desirable it is possible to create a batch with another queue value and then
 let a dedicated Test Agent service, possibly on a dedicated server, process the
@@ -394,6 +363,7 @@ Restart the JSON-RPC API services to use the updated configuration files.
 [Backend installation instructions]:            ../../installation/zonemaster-backend.md
 [Backend_config.ini]:                           ../../configuration/backend.md
 [Global-cache]:                                 ../../configuration/global-cache.md
+[Job lifecycle]:                                ./job-lifecycle.md
 [MariaDB/MySQL]:                                ../../installation/zonemaster-backend.md#7-installation-with-mariadb
 [PostgreSQL]:                                   ../../installation/zonemaster-backend.md#8-installation-with-postgresql
 [Using the Backend JSON-RPC API]:               Using-Zonemaster-Backend-JSON-RPC-API.md
